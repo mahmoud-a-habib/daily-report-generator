@@ -89,6 +89,18 @@ Blank numeric cells are treated as 0, so partial exports still produce a report.
 
 Python 3 (standard library only: `csv`, `collections`, `argparse`, `datetime`, `pathlib`), `unittest` for tests.
 
+## Architecture
+
+The tool is a single Python script with no external dependencies. It parses and validates the CSV activity export, aggregates the numbers by agent and by project, computes contact and meeting conversion rates, and renders the result as a Markdown daily report.
+
+```mermaid
+flowchart LR
+    A[CSV activity export] --> B[Parse and validate rows]
+    B --> C[Aggregate by agent and project]
+    C --> D[Compute rates and top performer]
+    D --> E[Markdown daily report]
+```
+
 ## Project structure
 
 ```
